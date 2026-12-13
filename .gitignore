@@ -1,0 +1,46 @@
+# Secrets and local env
+.env
+.env.*
+!.env.example
+profiles.yml
+**/profiles.yml
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Airflow
+logs/
+airflow.db
+airflow.cfg
+airflow-webserver.pid
+*.pid
+
+# dbt
+target/
+dbt_packages/
+dbt_modules/
+
+# Downloaded database dumps (not committed)
+data/downloads/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
