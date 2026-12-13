@@ -111,9 +111,14 @@ See [docs/airbyte.md](docs/airbyte.md).
 docker compose up -d --build
 ```
 
-### 4. Later steps
+### 4. Airflow as `AIRFLOW_DEV`
 
-- Point Airflow at `AIRFLOW_DEV` and assert role / row counts
+See [docs/airflow_dev_role.md](docs/airflow_dev_role.md).
+
+Airflow Snowflake connection uses `SNOWFLAKE_AIRFLOW_ROLE=AIRFLOW_DEV`. DAG `replicate_to_snowflake` asserts `CURRENT_ROLE()` and checks raw counts. Set `AIRBYTE_SKIP_SYNC=true` (default) while Cloud API Applications are blocked; re-sync in the Airbyte UI if needed, then trigger the DAG.
+
+### 5. Later steps
+
 - Requirements review for the mentor
 - Initialize and run the `pagila_analytics` dbt project
 
