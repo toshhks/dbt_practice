@@ -13,17 +13,17 @@ Practice project that automates Pagila and Sakila setup with Apache Airflow, rep
 | Snowflake | Raw and transformed data warehouse |
 | dbt (`pagila_analytics`) | Staging, intermediate, marts, and analytics models |
 
-## Repository layout (planned)
+## Repository layout
 
 ```text
 .
 ├── dags/                 # Airflow DAGs
 ├── docs/                 # Runbooks and GitFlow
-├── pagila_analytics/     # dbt project
 ├── scripts/              # Shared load helpers
 ├── snowflake/            # One-time Snowflake DDL and grants
+├── pagila_analytics/     # dbt project (later)
 ├── docker-compose.yaml
-├── .env.example
+├── Dockerfile
 └── README.md
 ```
 
@@ -39,7 +39,7 @@ All commit messages, README text, comments, and pull request descriptions are wr
 
 Do not commit secrets.
 
-- Copy `.env.example` to `.env` for Airflow, database, and Snowflake credentials.
+- Keep a local `.env` for database, Airflow, and Snowflake credentials (gitignored).
 - Keep dbt `profiles.yml` outside git (or use a local copy ignored by `.gitignore`).
 - Never commit passwords, private keys, or Airbyte tokens.
 
@@ -72,18 +72,36 @@ Examples:
 - `chore: initialize repository`
 - `docs: describe development workflow`
 - `feat: add pagila and sakila setup dags`
-- `fix: exclude payment partitions from airbyte sync`
+- `feat: add snowflake warehouse database and non-admin roles`
 
 ## Setup
 
-Detailed setup for databases, Airflow, Airbyte, Snowflake roles, and dbt will land in later pull requests. High-level order:
+### 1. Source databases (Pagila / Sakila)
 
-1. Start local Postgres, MySQL, and Airflow with Docker Compose.
-2. Run Airflow DAGs that load Pagila and Sakila.
-3. Apply Snowflake warehouse, database, schemas, and non-admin roles.
-4. Configure Airbyte sources and destinations; replicate into `PAGILA_RAW` and `SAKILA_RAW`.
-5. Point Airflow at the `AIRFLOW_DEV` Snowflake role and re-test replication.
-6. Initialize and run the `pagila_analytics` dbt project.
+See [docs/sources_setup.md](docs/sources_setup.md).
+
+```bash
+docker compose up -d --build
+```
+
+Trigger Airflow DAGs `setup_pagila` and `setup_sakila` (UI: http://localhost:8080).
+
+### 2. Snowflake roles and schemas
+
+See [docs/snowflake_setup.md](docs/snowflake_setup.md).
+
+Run once in Snowsight as `ACCOUNTADMIN`:
+
+1. `snowflake/00_warehouse_database.sql`
+2. `snowflake/01_roles_grants.sql` (replace `YOUR_SNOWFLAKE_USER` first)
+
+Creates warehouse `SADA_WH`, database `SADA`, schemas `PAGILA_RAW` / `SAKILA_RAW` / `STAGING` / `INTERMEDIATE` / `MARTS` / `ANALYTICS`, and roles `AIRBYTE_LOADER`, `AIRFLOW_DEV`, `DBT_DEV`.
+
+### 3. Later steps
+
+- Configure Airbyte and replicate into `PAGILA_RAW` and `SAKILA_RAW`
+- Point Airflow at `AIRFLOW_DEV` and re-test replication
+- Initialize and run the `pagila_analytics` dbt project
 
 ## License
 
