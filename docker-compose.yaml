@@ -48,9 +48,9 @@ services:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
-      _PIP_ADDITIONAL_REQUIREMENTS: "apache-airflow-providers-postgres apache-airflow-providers-mysql"
       AIRFLOW_CONN_PAGILA_POSTGRES: "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}"
       AIRFLOW_CONN_SAKILA_MYSQL: "mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@mysql:3306/${MYSQL_DATABASE}"
+      AIRFLOW_CONN_AIRBYTE_DEFAULT: '{"conn_type":"airbyte","host":"https://api.airbyte.com/v1/","login":"${AIRBYTE_CLIENT_ID:-}","password":"${AIRBYTE_CLIENT_SECRET:-}","schema":"v1/applications/token","extra":"{\\"timeout\\": 120}"}'
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
@@ -58,6 +58,8 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      AIRBYTE_CLIENT_ID: ${AIRBYTE_CLIENT_ID:-}
+      AIRBYTE_CLIENT_SECRET: ${AIRBYTE_CLIENT_SECRET:-}
       _AIRFLOW_WWW_USER_USERNAME: ${_AIRFLOW_WWW_USER_USERNAME:-admin}
       _AIRFLOW_WWW_USER_PASSWORD: ${_AIRFLOW_WWW_USER_PASSWORD:-admin}
     ports:
@@ -66,6 +68,8 @@ services:
       - ./dags:/opt/airflow/dags
       - ./scripts:/opt/airflow/scripts
       - ./data:/opt/airflow/data
+      - ./airbyte:/opt/airflow/airbyte
+
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:

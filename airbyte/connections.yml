@@ -1,0 +1,12 @@
+# Airbyte Cloud connection IDs (from connection URL .../connections/<uuid>)
+# Secrets stay in .env / Airflow connection — never commit Client ID/Secret.
+
+pagila:
+  name: pagila_postgres_to_snowflake
+  connection_id: 6a4cef8b-7cbd-4c46-9014-bc57148c9531
+  destination_schema: PAGILA_RAW
+
+sakila:
+  name: sakila_mysql_to_snowflake
+  connection_id: 26080e7c-d1ae-4bbb-a125-feefd362cc1b
+  destination_schema: SAKILA_RAW

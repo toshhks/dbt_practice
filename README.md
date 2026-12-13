@@ -9,7 +9,7 @@ Practice project that automates Pagila and Sakila setup with Apache Airflow, rep
 | PostgreSQL | Pagila source database |
 | MySQL | Sakila source database |
 | Apache Airflow | Source setup, sync triggers, Snowflake checks |
-| Airbyte (`abctl`) | Replication from Pagila and Sakila into Snowflake |
+| Airbyte Cloud | Replication from Pagila and Sakila into Snowflake |
 | Snowflake | Raw and transformed data warehouse |
 | dbt (`pagila_analytics`) | Staging, intermediate, marts, and analytics models |
 
@@ -21,6 +21,7 @@ Practice project that automates Pagila and Sakila setup with Apache Airflow, rep
 ├── docs/                 # Runbooks and GitFlow
 ├── scripts/              # Shared load helpers
 ├── snowflake/            # One-time Snowflake DDL and grants
+├── airbyte/              # Airbyte Cloud connection IDs
 ├── pagila_analytics/     # dbt project (later)
 ├── docker-compose.yaml
 ├── Dockerfile
@@ -73,6 +74,7 @@ Examples:
 - `docs: describe development workflow`
 - `feat: add pagila and sakila setup dags`
 - `feat: add snowflake warehouse database and non-admin roles`
+- `feat: add airbyte cloud replication dag`
 
 ## Setup
 
@@ -97,10 +99,22 @@ Run once in Snowsight as `ACCOUNTADMIN`:
 
 Creates warehouse `SADA_WH`, database `SADA`, schemas `PAGILA_RAW` / `SAKILA_RAW` / `STAGING` / `INTERMEDIATE` / `MARTS` / `ANALYTICS`, and roles `AIRBYTE_LOADER`, `AIRFLOW_DEV`, `DBT_DEV`.
 
-### 3. Later steps
+### 3. Airbyte Cloud → Snowflake raw
 
-- Configure Airbyte and replicate into `PAGILA_RAW` and `SAKILA_RAW`
-- Point Airflow at `AIRFLOW_DEV` and re-test replication
+See [docs/airbyte.md](docs/airbyte.md).
+
+1. Put Airbyte application credentials in `.env` (`AIRBYTE_CLIENT_ID`, `AIRBYTE_CLIENT_SECRET`).
+2. Connection UUIDs are in `airbyte/connections.yml`.
+3. Rebuild Airflow and trigger DAG `replicate_to_snowflake`:
+
+```bash
+docker compose up -d --build
+```
+
+### 4. Later steps
+
+- Point Airflow at `AIRFLOW_DEV` and assert role / row counts
+- Requirements review for the mentor
 - Initialize and run the `pagila_analytics` dbt project
 
 ## License
