@@ -1,0 +1,22 @@
+{
+  "pagila": {
+    "film": 1000,
+    "actor": 200,
+    "customer": 599,
+    "rental": 16044,
+    "payment": 16049,
+    "inventory": 4581,
+    "category": 16,
+    "city": 600
+  },
+  "sakila": {
+    "film": 1000,
+    "actor": 200,
+    "customer": 599,
+    "rental": 16044,
+    "payment": 16044,
+    "inventory": 4581,
+    "category": 16,
+    "city": 600
+  }
+}
