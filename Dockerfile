@@ -9,3 +9,8 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 USER airflow
+RUN pip install --no-cache-dir \
+  "apache-airflow-providers-airbyte>=5.0.0" \
+  "apache-airflow-providers-postgres" \
+  "apache-airflow-providers-mysql" \
+  "PyYAML"
