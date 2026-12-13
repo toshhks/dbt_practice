@@ -43,6 +43,37 @@ Do not commit secrets.
 - Keep dbt `profiles.yml` outside git (or use a local copy ignored by `.gitignore`).
 - Never commit passwords, private keys, or Airbyte tokens.
 
+## Development
+
+Work happens on feature branches cut from `dev`. Open a pull request into `dev`. After the block is accepted, open a release pull request from `dev` into `master`.
+
+### Branch prefixes
+
+| Prefix | Use |
+| --- | --- |
+| `feat/` | New functionality |
+| `fix/` | Bug fix |
+| `chore/` | Tooling, repo hygiene, non-product tweaks |
+| `test/` | Tests only |
+| `docs/` | Documentation only |
+| `refactor/` | Internal restructuring without behaviour change |
+
+### Pull requests
+
+1. Create the branch from the latest `dev`.
+2. Keep the pull request scoped to one logical block.
+3. Review and merge the pull request yourself (or with a peer).
+4. The mentor reviews the finished program later; mentor is not required as a collaborator or per-PR reviewer during development.
+
+### Commit messages
+
+Examples:
+
+- `chore: initialize repository`
+- `docs: describe development workflow`
+- `feat: add pagila and sakila setup dags`
+- `fix: exclude payment partitions from airbyte sync`
+
 ## Setup
 
 Detailed setup for databases, Airflow, Airbyte, Snowflake roles, and dbt will land in later pull requests. High-level order:
