@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: pagila_raw
+    description: Pagila tables loaded by Airbyte into Snowflake
+    database: SADA
+    schema: PAGILA_RAW
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 72, period: hour}
+    loaded_at_field: _AIRBYTE_EXTRACTED_AT
+    tables:
+      - name: ACTOR
+      - name: ADDRESS
+      - name: CATEGORY
+      - name: CITY
+      - name: COUNTRY
+      - name: CUSTOMER
+      - name: FILM
+      - name: FILM_ACTOR
+      - name: FILM_CATEGORY
+      - name: INVENTORY
+      - name: LANGUAGE
+      - name: PAYMENT
+      - name: RENTAL
+      - name: STAFF
+      - name: STORE
