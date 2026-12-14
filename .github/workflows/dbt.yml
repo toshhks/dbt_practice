@@ -14,11 +14,20 @@ on:
       - ".github/workflows/dbt.yml"
 
 jobs:
-  dbt-test:
+  dbt-parse:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: pagila_analytics
+
+    # Parse-only: validates project/DAG without Snowflake credentials or repo secrets.
+    env:
+      SNOWFLAKE_ACCOUNT: ci-placeholder
+      SNOWFLAKE_USER: ci
+      SNOWFLAKE_PASSWORD: ci
+      SNOWFLAKE_DBT_ROLE: DBT_DEV
+      SNOWFLAKE_DATABASE: SADA
+      SNOWFLAKE_WAREHOUSE: SADA_WH
 
     steps:
       - uses: actions/checkout@v4
@@ -39,21 +48,4 @@ jobs:
           cp profiles.yml.example ~/.dbt/profiles.yml
 
       - name: dbt parse
-        env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
-          SNOWFLAKE_DBT_ROLE: ${{ secrets.SNOWFLAKE_DBT_ROLE }}
-          SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
-          SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
         run: dbt parse
-
-      - name: dbt test
-        env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
-          SNOWFLAKE_DBT_ROLE: ${{ secrets.SNOWFLAKE_DBT_ROLE }}
-          SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
-          SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
-        run: dbt test
