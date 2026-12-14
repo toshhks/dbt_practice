@@ -1,0 +1,20 @@
+select
+    customer_id,
+    store_id,
+    first_name,
+    last_name,
+    first_name || ' ' || last_name as full_name,
+    email,
+    activebool,
+    active,
+    create_date,
+    address_id,
+    address,
+    address2,
+    district,
+    postal_code,
+    phone,
+    city_id,
+    city,
+    country_id
+from {{ ref('int_customer_enriched') }}
