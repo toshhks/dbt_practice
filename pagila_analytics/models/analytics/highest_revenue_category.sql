@@ -4,7 +4,7 @@ select
     c.name,
     sum(p.amount) as total_amount
 from {{ ref('stg_category') }} c
-inner join {{ source('pagila_raw', 'FILM_CATEGORY') }} fc
+inner join {{ ref('stg_film_category') }} fc
     on fc.category_id = c.category_id
 inner join {{ ref('stg_film') }} f
     on f.film_id = fc.film_id

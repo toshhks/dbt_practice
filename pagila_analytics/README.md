@@ -20,3 +20,8 @@ dbt source freshness
 ```
 
 Layers: `STAGING` / `INTERMEDIATE` (views), `MARTS` (tables), `ANALYTICS` (views).
+
+- Staging is source-only 1:1 cleaning; upper layers use `{{ ref() }}` only.
+- PK tests + relationships in `schema.yml`; singular tests under `tests/`.
+- Docs: `dbt docs generate && dbt docs serve`.
+- CI: `.github/workflows/dbt.yml` runs `dbt parse` / `dbt test` (needs Snowflake repo secrets).

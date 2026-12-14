@@ -11,4 +11,4 @@ left join {{ ref('stg_address') }} a
 left join {{ ref('stg_customer') }} cust
     on cust.address_id = a.address_id
 group by c.city_id, c.city
-order by inactive_users desc
+order by inactive_users desc, c.city

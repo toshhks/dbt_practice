@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: film_category_distribution
+    description: Stage 1 #1 — film counts by category.
+    columns:
+      - name: name
+        description: Category name.
+      - name: film_count
+        description: Number of films in the category.
+
+  - name: top_rented_actors
+    description: Stage 1 #2 — top 10 actors by rental count.
+    columns:
+      - name: first_name
+        description: Actor first name.
+      - name: last_name
+        description: Actor last name.
+      - name: rent_count
+        description: Number of rentals for films featuring the actor.
+
+  - name: highest_revenue_category
+    description: Stage 1 #3 — single category with the highest payment revenue.
+    columns:
+      - name: name
+        description: Category name.
+      - name: total_amount
+        description: Sum of payment amounts.
+
+  - name: films_not_in_inventory
+    description: Stage 1 #4 — films with no inventory rows.
+    columns:
+      - name: title
+        description: Film title not stocked in inventory.
+
+  - name: top_children_actors
+    description: Stage 1 #5 — top actors in Children category by distinct films (RANK ties).
+    columns:
+      - name: first_name
+        description: Actor first name.
+      - name: last_name
+        description: Actor last name.
+      - name: appearing_count
+        description: Distinct Children films featuring the actor.
+
+  - name: customer_distribution_by_city
+    description: Stage 1 #6 — active/inactive customer counts per city.
+    columns:
+      - name: city
+        description: City name.
+      - name: active_users
+        description: Count of active customers (active = 1).
+      - name: inactive_users
+        description: Count of inactive customers.
+
+  - name: category_rental_hours_analysis
+    description: Stage 1 #7 — top category by rental hours for cities matching A% or containing "-".
+    columns:
+      - name: city
+        description: City name.
+      - name: category
+        description: Top category by rental hours in the city.
+      - name: total_rental_hours
+        description: Total rental hours for that category (rounded).

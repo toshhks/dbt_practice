@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_film_actor_bridge
+    description: Film–actor pairs prepared for marts and analytics (from stg_film_actor).
+    columns:
+      - name: film_id
+        description: Film identifier in the bridge.
+        tests: [not_null]
+      - name: actor_id
+        description: Actor identifier in the bridge.
+        tests: [not_null]
+
+  - name: int_rental_facts
+    description: Rentals enriched with inventory and film keys before fact_rental.
+    columns:
+      - name: rental_id
+        description: Primary key of the rental.
+        tests: [unique, not_null]
+      - name: film_id
+        description: Film rented (via inventory).
+        tests: [not_null]
+      - name: customer_id
+        description: Customer who rented.
+        tests: [not_null]
+
+  - name: int_customer_enriched
+    description: Customer joined to address and city attributes.
+    columns:
+      - name: customer_id
+        description: Primary key of the customer.
+        tests: [unique, not_null]
+      - name: city
+        description: Customer city name from address join.

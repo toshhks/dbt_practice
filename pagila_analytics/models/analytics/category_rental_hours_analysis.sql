@@ -5,9 +5,7 @@ with city_category_hours as (
         c.city_id,
         c.city,
         cat.name as category,
-        sum(
-            datediff('second', r.rental_date, r.return_date) / 3600.0
-        ) as total_rental_hours
+        sum({{ rental_hours('r.rental_date', 'r.return_date') }}) as total_rental_hours
     from {{ ref('stg_city') }} c
     inner join {{ ref('stg_address') }} addr
         on addr.city_id = c.city_id
@@ -17,7 +15,7 @@ with city_category_hours as (
         on r.customer_id = cust.customer_id
     inner join {{ ref('stg_inventory') }} i
         on i.inventory_id = r.inventory_id
-    inner join {{ source('pagila_raw', 'FILM_CATEGORY') }} fc
+    inner join {{ ref('stg_film_category') }} fc
         on fc.film_id = i.film_id
     inner join {{ ref('stg_category') }} cat
         on cat.category_id = fc.category_id

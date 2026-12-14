@@ -3,10 +3,7 @@ with film as (
 ),
 
 film_category as (
-    select
-        film_id::number as film_id,
-        category_id::number as category_id
-    from {{ source('pagila_raw', 'FILM_CATEGORY') }}
+    select * from {{ ref('stg_film_category') }}
 ),
 
 category as (
@@ -14,10 +11,7 @@ category as (
 ),
 
 language as (
-    select
-        language_id::number as language_id,
-        name::varchar as language_name
-    from {{ source('pagila_raw', 'LANGUAGE') }}
+    select * from {{ ref('stg_language') }}
 )
 
 select
