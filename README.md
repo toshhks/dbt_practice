@@ -117,10 +117,23 @@ See [docs/airflow_dev_role.md](docs/airflow_dev_role.md).
 
 Airflow Snowflake connection uses `SNOWFLAKE_AIRFLOW_ROLE=AIRFLOW_DEV`. DAG `replicate_to_snowflake` asserts `CURRENT_ROLE()` and checks raw counts. Set `AIRBYTE_SKIP_SYNC=true` (default) while Cloud API Applications are blocked; re-sync in the Airbyte UI if needed, then trigger the DAG.
 
-### 5. Later steps
+### 5. dbt (`pagila_analytics`)
 
-- Requirements review for the mentor
-- Initialize and run the `pagila_analytics` dbt project
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp pagila_analytics/profiles.yml.example ~/.dbt/profiles.yml
+set -a && source .env && set +a
+cd pagila_analytics && dbt debug
+```
+
+Snowflake role must be granted once:
+
+```sql
+GRANT ROLE DBT_DEV TO USER <your_user>;
+```
+
+See [pagila_analytics/README.md](pagila_analytics/README.md). Staging / intermediate / marts / analytics models come next.
 
 ## License
 
