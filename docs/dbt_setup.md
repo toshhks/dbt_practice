@@ -48,6 +48,6 @@ dbt source freshness   # defined; static dump may warn/error on age — OK for d
 | `models/analytics/` | Stage 1 report views — only `ref()` |
 | `tests/` | Singular business-rule SQL tests |
 | `macros/` | `generate_schema_name`, `rental_hours` |
-| `.github/workflows/dbt.yml` | CI: `dbt parse` on PR/push (no repo secrets) |
+| `.github/workflows/dbt.yml` | CI: `dbt parse` + `dbt test` on PR/push (Snowflake repo secrets) |
 
 Column descriptions live in each layer’s `schema.yml` (`dbt docs generate`).
