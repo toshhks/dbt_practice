@@ -37,13 +37,17 @@ dbt debug
 dbt source freshness   # defined; static dump may warn/error on age — OK for definition
 ```
 
-## Layout
+## Layout (best practices §6)
 
 | Path | Role |
 | --- | --- |
-| `models/staging/sources.yml` | Raw Pagila tables + freshness on `_AIRBYTE_EXTRACTED_AT` |
-| `models/staging/` | Clean/rename/cast (models next) |
-| `models/intermediate/` | Bridges / enriched (next) |
-| `models/marts/` | Dims / facts (next) |
-| `models/analytics/` | Stage 1 queries (next) |
-| `macros/generate_schema_name.sql` | Custom schema = layer name (`STAGING`, not `ANALYTICS_STAGING`) |
+| `models/staging/sources.yml` | Raw Pagila + freshness (`_AIRBYTE_EXTRACTED_AT`); DB via `SNOWFLAKE_DATABASE` |
+| `models/staging/` | 1:1 clean/rename/cast — only `source()`, never `ref()` to other models |
+| `models/intermediate/` | Joins/bridges before marts — only `ref()` |
+| `models/marts/` | `dim_` / `fact_` business entities — only `ref()` |
+| `models/analytics/` | Stage 1 report views — only `ref()` |
+| `tests/` | Singular business-rule SQL tests |
+| `macros/` | `generate_schema_name`, `rental_hours` |
+| `.github/workflows/dbt.yml` | CI: `dbt parse` + `dbt test` on PR/push (Snowflake repo secrets) |
+
+Column descriptions live in each layer’s `schema.yml` (`dbt docs generate`).

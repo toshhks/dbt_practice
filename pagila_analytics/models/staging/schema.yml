@@ -1,0 +1,130 @@
+version: 2
+
+models:
+  - name: stg_actor
+    description: Cleaned 1:1 mapping of raw ACTOR (cast/rename only).
+    columns:
+      - name: actor_id
+        description: Primary key of the actor.
+        tests: [unique, not_null]
+      - name: first_name
+        description: Actor first name.
+      - name: last_name
+        description: Actor last name.
+
+  - name: stg_category
+    description: Cleaned 1:1 mapping of raw CATEGORY.
+    columns:
+      - name: category_id
+        description: Primary key of the film category.
+        tests: [unique, not_null]
+      - name: name
+        description: Category display name (e.g. Children, Sci-Fi).
+
+  - name: stg_film
+    description: Cleaned 1:1 mapping of raw FILM.
+    columns:
+      - name: film_id
+        description: Primary key of the film.
+        tests: [unique, not_null]
+      - name: title
+        description: Film title.
+      - name: language_id
+        description: FK to language used for the film.
+
+  - name: stg_film_actor
+    description: Cleaned 1:1 mapping of raw FILM_ACTOR bridge.
+    columns:
+      - name: film_id
+        description: Film side of the actor–film link.
+        tests: [not_null]
+      - name: actor_id
+        description: Actor side of the actor–film link.
+        tests: [not_null]
+
+  - name: stg_film_category
+    description: Cleaned 1:1 mapping of raw FILM_CATEGORY bridge.
+    columns:
+      - name: film_id
+        description: Film side of the film–category link.
+        tests: [not_null]
+      - name: category_id
+        description: Category side of the film–category link.
+        tests: [not_null]
+
+  - name: stg_language
+    description: Cleaned 1:1 mapping of raw LANGUAGE.
+    columns:
+      - name: language_id
+        description: Primary key of the language.
+        tests: [unique, not_null]
+      - name: language_name
+        description: Language name (renamed from source name).
+
+  - name: stg_rental
+    description: Cleaned 1:1 mapping of raw RENTAL.
+    columns:
+      - name: rental_id
+        description: Primary key of the rental event.
+        tests: [unique, not_null]
+      - name: inventory_id
+        description: FK to inventory unit rented.
+        tests: [not_null]
+      - name: customer_id
+        description: FK to customer who rented.
+        tests: [not_null]
+
+  - name: stg_customer
+    description: Cleaned 1:1 mapping of raw CUSTOMER.
+    columns:
+      - name: customer_id
+        description: Primary key of the customer.
+        tests: [unique, not_null]
+      - name: address_id
+        description: FK to customer address.
+        tests: [not_null]
+      - name: active
+        description: 1 if customer is active, else 0.
+
+  - name: stg_inventory
+    description: Cleaned 1:1 mapping of raw INVENTORY.
+    columns:
+      - name: inventory_id
+        description: Primary key of an inventory unit.
+        tests: [unique, not_null]
+      - name: film_id
+        description: FK to film stocked in inventory.
+        tests: [not_null]
+
+  - name: stg_payment
+    description: Cleaned 1:1 mapping of raw PAYMENT.
+    columns:
+      - name: payment_id
+        description: Primary key of the payment.
+        tests: [unique, not_null]
+      - name: amount
+        description: Payment amount in store currency.
+        tests: [not_null]
+      - name: rental_id
+        description: FK to related rental (nullable for some rows).
+      - name: customer_id
+        description: FK to paying customer.
+
+  - name: stg_address
+    description: Cleaned 1:1 mapping of raw ADDRESS.
+    columns:
+      - name: address_id
+        description: Primary key of the address.
+        tests: [unique, not_null]
+      - name: city_id
+        description: FK to city.
+        tests: [not_null]
+
+  - name: stg_city
+    description: Cleaned 1:1 mapping of raw CITY.
+    columns:
+      - name: city_id
+        description: Primary key of the city.
+        tests: [unique, not_null]
+      - name: city
+        description: City name.

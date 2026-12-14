@@ -8,7 +8,7 @@ with actor_count as (
     from {{ ref('stg_actor') }} a
     inner join {{ ref('int_film_actor_bridge') }} fa
         on a.actor_id = fa.actor_id
-    inner join {{ source('pagila_raw', 'FILM_CATEGORY') }} fc
+    inner join {{ ref('stg_film_category') }} fc
         on fc.film_id = fa.film_id
     inner join {{ ref('stg_category') }} c
         on c.category_id = fc.category_id

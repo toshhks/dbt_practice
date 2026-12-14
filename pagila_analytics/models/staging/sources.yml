@@ -3,7 +3,7 @@ version: 2
 sources:
   - name: pagila_raw
     description: Pagila tables loaded by Airbyte into Snowflake
-    database: SADA
+    database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
     schema: PAGILA_RAW
     freshness:
       warn_after: {count: 24, period: hour}
