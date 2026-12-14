@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: dim_actor
+    description: Actor dimension for analytics and facts.
+    columns:
+      - name: actor_id
+        description: Actor surrogate/natural key.
+        tests: [unique, not_null]
+      - name: first_name
+        description: Actor first name.
+      - name: last_name
+        description: Actor last name.
+
+  - name: dim_customer
+    description: Customer dimension with address/city attributes.
+    columns:
+      - name: customer_id
+        description: Customer natural key.
+        tests: [unique, not_null]
+      - name: city
+        description: Customer city.
+
+  - name: dim_film
+    description: Film dimension with language and category attributes.
+    columns:
+      - name: film_id
+        description: Film natural key (one row per film–category pair if multi-category).
+        tests: [not_null]
+      - name: title
+        description: Film title.
+      - name: category_name
+        description: Category name joined from film_category.
+      - name: language_name
+        description: Spoken language name.
+
+  - name: dim_date
+    description: Calendar date dimension built from rental/payment/customer dates.
+    columns:
+      - name: date_key
+        description: Date key (date grain).
+        tests: [unique, not_null]
+
+  - name: fact_rental
+    description: Rental fact at rental_id grain.
+    columns:
+      - name: rental_id
+        description: Fact grain — one row per rental.
+        tests: [unique, not_null]
+      - name: customer_id
+        description: FK to dim_customer.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+      - name: film_id
+        description: FK to dim_film.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_film')
+                field: film_id
+
+  - name: fact_revenue
+    description: Payment/revenue fact at payment_id grain.
+    columns:
+      - name: payment_id
+        description: Fact grain — one row per payment.
+        tests: [unique, not_null]
+      - name: amount
+        description: Payment amount.
+      - name: customer_id
+        description: FK to dim_customer.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+      - name: rental_id
+        description: FK to fact_rental when payment is tied to a rental.
+        tests:
+          - relationships:
+              arguments:
+                to: ref('fact_rental')
+                field: rental_id
